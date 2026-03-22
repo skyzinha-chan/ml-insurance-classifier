@@ -5,8 +5,8 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import f1_score
 
 # 1. Carregar os dados
-train = pd.read_csv('train.csv')
-test = pd.read_csv('test.csv')
+train = pd.read_csv('data/train.csv')
+test = pd.read_csv('data/test.csv')
 
 # 2. Pré-processamento simples
 categorical_cols = ['Distributor', 'Product', 'Destination', 'Gender']  
@@ -51,5 +51,5 @@ submission = pd.DataFrame({
 })
 
 # Salvar o CSV final
-submission.to_csv('submission.csv', index=False)
+submission.to_csv('data/submission.csv', index=False)
 print("Arquivo submission.csv criado com sucesso!")

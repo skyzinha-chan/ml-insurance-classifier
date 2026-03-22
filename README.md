@@ -48,7 +48,7 @@ A solução foi desenvolvida utilizando um fluxo completo de Ciência de Dados, 
 ## 🗂️ Estrutura do Repositório
 
 ```
-insurance-ml-project/
+ml-insurance-predictor/
 │
 ├── data/                    # Datasets (Train e Test)
 ├── notebooks/               # Análise exploratória inicial
@@ -81,9 +81,9 @@ A performance do modelo é avaliada através da métrica F1-Score (Weighted), es
 
    ```bash
    # 1. Clone o repositório  
-   git clone [https://github.com/skyzinha-chan/insurance-predictor.git](https://github.com/skyzinha-chan/insurance-predictor.git)  
+   git clone [https://github.com/skyzinha-chan/ml-insurance-classifier.git](https://github.com/skyzinha-chan/ml-insurance-predictor.git)  
    
-   cd insurance-predictor 
+   cd ml-insurance-predictor 
 
    # 2. Instale as dependências  
    pip install -r requirements.txt 
@@ -92,6 +92,12 @@ A performance do modelo é avaliada através da métrica F1-Score (Weighted), es
    streamlit run app.py
 
 ```
+## 🚀 Como acessar o Streamlit
+
+A aplicação está hospedada na nuvem e pode ser acessada diretamente pelo navegador ou celular, sem instalação:
+
+## [🔗 Insurance Predictor — Classificação de Perfis com Machine Learning](https://ml-insurance-classifier.streamlit.app/)
+
 
 
 ---
