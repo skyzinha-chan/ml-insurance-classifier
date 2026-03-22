@@ -81,7 +81,7 @@ A performance do modelo é avaliada através da métrica F1-Score (Weighted), es
 
    ```bash
    # 1. Clone o repositório  
-   git clone [https://github.com/seu-usuario/insurance-predictor.git](https://github.com/seu-usuario/insurance-predictor.git)  
+   git clone [https://github.com/skyzinha-chan/insurance-predictor.git](https://github.com/skyzinha-chan/insurance-predictor.git)  
    
    cd insurance-predictor 
 
