@@ -63,19 +63,28 @@ ml-insurance-predictor/
 
 ```mermaid  
 flowchart TD  
-    A([👤 Usuário insere dados no App]) --> B[🛠️ Pré-processamento]  
-    B --> C[🔡 Label Encoding das categorias]  
-    C --> D[🧠 Modelo Random Forest]  
-    D --> E{Predição gerada}  
-    E --> F([✅ Exibição do Target no Dashboard])
+    A([👤 Usuário insere dados]) --> B[🛠️ Pré-processamento]  
+    B --> C[🔡 Label Encoding]  
+    C --> D[🧠 Random Forest]  
+    D --> E{Análise de Probabilidade}  
+    E -->|Risco >= 10%| F([⚠️ Perfil de Risco])
+    E -->|Risco < 10%| G([✅ Perfil Normal])
 
     style A fill:#4A90D9,stroke:#fff,color:#fff  
     style D fill:#1A5FA8,stroke:#fff,color:#fff  
-    style F fill:#28a745,stroke:#fff,color:#fff
+    style F fill:#ffc107,stroke:#333,color:#333
+    style G fill:#28a745,stroke:#fff,color:#fff
 ```
 
 ## 📊 Metodologia de Análise
 A performance do modelo é avaliada através da métrica F1-Score (Weighted), escolhida por ser ideal para lidar com possíveis desbalanceamentos entre as classes de seguros, garantindo que o modelo seja justo tanto para perfis comuns quanto raros.
+
+## 🧠 Desafio Técnico: Classes Desbalanceadas e Regra de Negócio
+Durante a análise exploratória, identificou-se um forte desbalanceamento na base de dados original: ~95% dos registros eram 'Perfil Normal (0)' e apenas ~5% 'Perfil de Risco (1)'.
+
+Mesmo utilizando técnicas de balanceamento (class_weight='balanced'), modelos baseados em árvores tendem a classificar casos de risco como normais caso não atinjam o threshold (ponto de corte) padrão matemático de 50%.
+
+    💡 A Solução Implementada: > Em vez de forçar o modelo a gerar falsos positivos, a arquitetura foi adaptada para utilizar probabilidades precisas (predict_proba) aliadas a uma Regra de Negócios. Sabendo que a média de risco da seguradora é de 4.6%, a interface foi programada para sinalizar um Perfil de Risco sempre que a probabilidade calculada ultrapassar 10% (mais que o dobro do risco normal). Isso resultou em uma ferramenta altamente segura, realista e aplicável ao mercado corporativo.
 
 ## 🚀 Como Executar Localmente
 
